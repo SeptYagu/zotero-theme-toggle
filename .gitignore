@@ -1,0 +1,5 @@
+.research/
+.test-profile/
+.test-data/
+.test-harness/
+dist/

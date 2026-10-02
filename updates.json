@@ -1,0 +1,19 @@
+{
+  "addons": {
+    "theme-toggle@septyagu.local": {
+      "updates": [
+        {
+          "version": "1.0.1",
+          "update_link": "https://github.com/SeptYagu/zotero-theme-toggle/releases/download/v1.0.1/zotero-theme-toggle-1.0.1.xpi",
+          "update_hash": "sha256:5b57d73f436e2daec9688f5785eabf07ff9caa9aeb5e5a0958d9cb5b23dca43d",
+          "applications": {
+            "zotero": {
+              "strict_min_version": "10.0.3",
+              "strict_max_version": "10.0.*"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "manifest_version": 2,
+  "name": "Zotero Theme Toggle",
+  "version": "1.0.1",
+  "description": "One toolbar button to cycle between system, light, and dark modes. 一个工具栏按钮，循环切换跟随系统、浅色和深色模式。",
+  "author": "Septyagu",
+  "homepage_url": "https://github.com/SeptYagu/zotero-theme-toggle",
+  "applications": {
+    "zotero": {
+      "id": "theme-toggle@septyagu.local",
+      "update_url": "https://raw.githubusercontent.com/SeptYagu/zotero-theme-toggle/main/updates.json",
+      "strict_min_version": "10.0.3",
+      "strict_max_version": "10.0.*"
+    }
+  }
+}
