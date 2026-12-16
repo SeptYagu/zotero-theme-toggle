@@ -1,5 +1,10 @@
 # Changelog / 更新记录
 
+## 1.0.2
+
+- Add support for Zotero 9.0–9.0.6. No change to appearance switching behavior.
+- 新增 Zotero 9.0 至 9.0.6 兼容支持，不改外观切换逻辑。
+
 ## 1.0.1
 
 - Publish as **Zotero Theme Toggle**, maintained by **Septyagu**.

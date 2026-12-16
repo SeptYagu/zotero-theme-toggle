@@ -27,9 +27,9 @@ If you installed the local `1.0.0` version, manually install `1.0.1` once to get
 
 ## Compatibility
 
-Supported installation range: **Zotero 10.0.3–10.0.x**. Tested on **Windows / Zotero 10.0.5** with 29 integration checks covering installation, button clicks, all three modes, native appearance changes, icons, preference synchronization and persistence, disable/re-enable, and uninstall. Other operating systems and versions have not been tested.
+Supported installation range: **Zotero 9.0–10.0.x**. Version 1.0.2 passed 29 integration checks on each of the seven Zotero 9 releases: 9.0–9.0.4 and 9.0.6 on Linux x86-64, and the Windows-only 9.0.5 on Windows x64. The unchanged toolbar implementation was also verified for 1.0.1 on Windows / Zotero 10.0.5. These tests cover installation, native appearance switching, icons, preference persistence, and disable/re-enable/uninstall. Other Windows Zotero 9 releases and macOS were not separately tested.
 
-Tests use an isolated empty profile and data directory. Results are recorded in [`tests/verification.json`](tests/verification.json).
+Tests use an isolated empty profile and data directory. Current Zotero 9 results: [`tests/verification-zotero9.json`](tests/verification-zotero9.json). Previous Windows results: [`tests/verification.json`](tests/verification.json).
 
 ## Development
 
@@ -82,9 +82,9 @@ Zotero 已经提供官方外观模式，但每次切换都要进入设置。这�
 
 ### 兼容与验证
 
-支持安装到 **Zotero 10.0.3 至 10.0.x**。已在 **Windows / Zotero 10.0.5** 上通过 29 项运行检查，包括安装、按钮点击、三种模式循环、原生外观切换、图标、设置同步和保存、禁用与重新启用、卸载清理。其他操作系统和版本尚未测试。
+支持安装到 **Zotero 9.0 至 10.0.x**。v1.0.2 在七个 Zotero 9 正式版本上各通过 29 项检查：9.0 至 9.0.4 和 9.0.6 用 Linux x86-64 验证，仅有 Windows 版的 9.0.5 用 Windows x64 验证；未改动的按钮实现也曾在 Windows 的 Zotero 10.0.5 上随 v1.0.1 验证。检查涵盖安装、原生外观切换、图标、设置保存和卸载清理。未逐一测试 Windows 的其他 Zotero 9 版本或 macOS。
 
-测试使用独立空配置和临时数据目录，不连接日常 Zotero 配置。结果见 [`tests/verification.json`](tests/verification.json)。
+测试使用独立空配置和临时数据目录，不连接日常 Zotero 配置。Zotero 9 验证见 [`tests/verification-zotero9.json`](tests/verification-zotero9.json)，原 Windows 记录见 [`tests/verification.json`](tests/verification.json)。
 
 ### 开发
 
