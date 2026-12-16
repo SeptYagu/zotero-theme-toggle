@@ -1,0 +1,45 @@
+name: Publish verified Zotero Theme Toggle compatibility release
+on:
+  push:
+    branches: ['dot-publish-v1.0.2']
+permissions:
+  contents: write
+concurrency:
+  group: dot-release-module-1.0.2
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'SeptYagu/zotero-theme-toggle'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Verify exact tested bytes and release source
+        shell: bash
+        run: |
+          set -euo pipefail
+          TARGET='02a7d3ade6e8df978c6581c97fd38843a978959e'
+          TAG='v1.0.2'
+          FILE='dist/zotero-theme-toggle-1.0.2.xpi'
+          test "$(git rev-parse HEAD^)" = "$TARGET"
+          test "$(git show "$TARGET:manifest.json" | jq -r .version)" = '1.0.2'
+          test "$(git show "$TARGET:manifest.json" | jq -r '.applications.zotero.strict_min_version')" = "9.0"
+          printf '%s  %s\n' 'd10d921ed2abfde7d492c07435371d99fa3b5debc02204dfdb64b83015188cd6' "$FILE" | sha256sum -c -
+          unzip -p "$FILE" manifest.json | cmp - <(git show "$TARGET:manifest.json")
+          test -s RELEASE_NOTES.md
+          FOUND=$(git ls-remote --tags origin "refs/tags/$TAG" | cut -f 1)
+          if [[ -z "$FOUND" ]]; then
+            git tag --no-sign "$TAG" "$TARGET"
+            git push origin "refs/tags/$TAG"
+          else
+            test "$FOUND" = "$TARGET"
+          fi
+      - name: Publish immutable tested XPI
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release create 'v1.0.2' 'dist/zotero-theme-toggle-1.0.2.xpi' --verify-tag --latest --title 'Zotero Theme Toggle v1.0.2' --notes-file RELEASE_NOTES.md
