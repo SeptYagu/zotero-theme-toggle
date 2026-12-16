@@ -1,5 +1,7 @@
 # Zotero Theme Toggle
 
+[![Zotero Plugins Atlas grade for Zotero Theme Toggle](https://zoteroplugins.org/badge/zotero-theme-toggle.svg)](https://zoteroplugins.org/p/zotero-theme-toggle)
+
 **One toolbar button to cycle between system, light, and dark modes.**
 
 Zotero already provides native appearance modes, but switching them requires opening Settings. Zotero Theme Toggle brings those controls to the top toolbar, so you can change the interface appearance with one click while working in your library or reading a document.
