@@ -1,0 +1,73 @@
+name: Verify both Zotero plugins on the Windows-only 9.0.5 release
+on:
+  push:
+    branches: ['qa/zotero-9-0-5-compat']
+permissions:
+  contents: read
+jobs:
+  compatibility:
+    if: github.repository == 'SeptYagu/zotero-theme-toggle'
+    runs-on: windows-latest
+    timeout-minutes: 14
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [theme, margin-core, margin-spread]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        if: matrix.suite != 'theme'
+        with:
+          repository: SeptYagu/zotero-margin-fit
+          ref: ae2478f3234e27f2c6bca6884e153cdb2d36c49a
+          path: margin-src
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Get official portable 9.0.5 without installing it
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          $dir=Join-Path $env:RUNNER_TEMP 'zotero905'
+          $zip=Join-Path $env:RUNNER_TEMP 'zotero905.zip'
+          Invoke-WebRequest -Uri 'https://download.zotero.org/client/release/9.0.5/Zotero-9.0.5_win-x64.zip' -OutFile $zip
+          Expand-Archive -LiteralPath $zip -DestinationPath $dir
+          $exe=@(Get-ChildItem -LiteralPath $dir -Recurse -File -Filter zotero.exe)
+          if($exe.Count -ne 1){throw "Expected one Zotero launcher"}
+          $ini=Join-Path $exe[0].DirectoryName 'app/application.ini'
+          if(!(Test-Path -LiteralPath $ini)){$ini=Join-Path $exe[0].DirectoryName 'application.ini'}
+          if(!(Select-String -LiteralPath $ini -Pattern '^Version=9\.0\.5$' -Quiet)){throw "Incorrect app version"}
+          "ZOTERO_905=$($exe[0].FullName)" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+      - name: Run the repository's native test harness on the exact preflight XPI
+        shell: pwsh
+        env:
+          SUITE: ${{ matrix.suite }}
+        run: |
+          $ErrorActionPreference='Stop'
+          $log=Join-Path $env:RUNNER_TEMP "zotero905-$env:SUITE.txt"
+          if($env:SUITE -eq 'theme'){
+            $env:THEME_XPI=(Resolve-Path -LiteralPath 'qa/zotero-theme-toggle-1.0.2.xpi').Path
+            if((Get-FileHash -LiteralPath $env:THEME_XPI).Hash.ToLowerInvariant() -ne 'd10d921ed2abfde7d492c07435371d99fa3b5debc02204dfdb64b83015188cd6'){throw "Theme asset digest changed"}
+            $scriptPath=Join-Path (Get-Location) 'tests/run-integration.ps1'
+            $s=Get-Content -LiteralPath $scriptPath -Raw
+            $mark='$xpiPath = & (Join-Path $projectPath ''build.ps1'')'
+            if(!$s.Contains($mark)){throw "Official theme harness entry moved"}
+            $s.Replace($mark,'$xpiPath = $env:THEME_XPI') | Set-Content -LiteralPath $scriptPath -Encoding UTF8
+            & $scriptPath -ZoteroPath $env:ZOTERO_905 | Tee-Object -FilePath $log
+          } else {
+            $xpi=(Resolve-Path -LiteralPath 'qa/zotero-margin-fit-0.1.21.xpi').Path
+            if((Get-FileHash -LiteralPath $xpi).Hash.ToLowerInvariant() -ne '837362752879ada071ca5c8a776cd97e9e9b12fc77c8ee69a3ce63e4a575b4e1'){throw "MarginFit asset digest changed"}
+            $m=Get-Content -LiteralPath 'margin-src/manifest.json' -Raw | ConvertFrom-Json
+            $m.version='0.1.21'
+            $m | ConvertTo-Json -Depth 10 | Set-Content -LiteralPath 'margin-src/manifest.json' -Encoding UTF8
+            $test=if($env:SUITE -eq 'margin-spread'){'native-spread-integration.js'}else{'integration-bootstrap.js'}
+            & './margin-src/tests/run-integration.ps1' -ZoteroPath $env:ZOTERO_905 -DriverScript $test -BenchmarkXPI $xpi | Tee-Object -FilePath $log
+          }
+          if(($env:SUITE -eq 'theme') -and !(Select-String -LiteralPath $log -SimpleMatch '"passed": true' -Quiet)){throw "Missing Theme result"}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: zotero-905-${{ matrix.suite }}-${{ github.sha }}
+          path: ${{ runner.temp }}/zotero905-${{ matrix.suite }}.txt
+          if-no-files-found: warn
