@@ -11,5 +11,5 @@
     "11.0": "b701b3a1c2350098211724a87dc39dcb15e37046ae818b5ff7010d7b545407ba"
   },
   "feature_host": "11.0",
-  "publish": false
+  "publish": true
 }
