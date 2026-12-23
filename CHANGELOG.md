@@ -1,5 +1,10 @@
 # Changelog / 更新记录
 
+## 1.0.3
+
+- Extend the install/update range to Zotero 11.0.x while retaining Zotero 9 and 10 support. The toolbar, native appearance preference, and icons are unchanged.
+- 新增 Zotero 11.0.x 安装与更新支持，保留 9、10 兼容性；工具栏、原生外观设置和图标不变。
+
 ## 1.0.2
 
 - Add support for Zotero 9.0–9.0.6. No change to appearance switching behavior.

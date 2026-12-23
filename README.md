@@ -27,9 +27,11 @@ If you installed the local `1.0.0` version, manually install `1.0.1` once to get
 
 ## Compatibility
 
-Supported installation range: **Zotero 9.0–10.0.x**. Version 1.0.2 passed 29 integration checks on each of the seven Zotero 9 releases: 9.0–9.0.4 and 9.0.6 on Linux x86-64, and the Windows-only 9.0.5 on Windows x64. The unchanged toolbar implementation was also verified for 1.0.1 on Windows / Zotero 10.0.5. These tests cover installation, native appearance switching, icons, preference persistence, and disable/re-enable/uninstall. Other Windows Zotero 9 releases and macOS were not separately tested.
+**Install range: Zotero 9.0 through 11.0.x.** The 1.0.2 package is disabled by Zotero 11; install 1.0.3 or later. The toolbar and SVGs in 1.0.3 are byte-for-byte the same as in 1.0.2.
 
-Tests use an isolated empty profile and data directory. Current Zotero 9 results: [`tests/verification-zotero9.json`](tests/verification-zotero9.json). Previous Windows results: [`tests/verification.json`](tests/verification.json).
+The final 1.0.3 XPI passed 29 integration checks each on real Zotero **9.0, 9.0.6, 10.0.8 and 11.0** (Linux x86-64, disposable profiles). On 11.0 it passed 14 additional checks each in English and Simplified Chinese, including a real PDF tab, two library windows, Settings synchronization and disable/re-enable. A cold restart retained the selected mode. In-place upgrades from 1.0.2 were verified on both 10.0.8 and 11.0. Windows and macOS were not rerun for 1.0.3; later 11.0.x builds were not separately tested.
+
+[1.0.3 verification and package SHA-256](tests/verification-1.0.3.json) · [Earlier 9.x matrix](tests/verification-zotero9.json) · [Earlier Windows 10.0.5 test](tests/verification.json)
 
 ## Development
 
@@ -82,9 +84,11 @@ Zotero 已经提供官方外观模式，但每次切换都要进入设置。这�
 
 ### 兼容与验证
 
-支持安装到 **Zotero 9.0 至 10.0.x**。v1.0.2 在七个 Zotero 9 正式版本上各通过 29 项检查：9.0 至 9.0.4 和 9.0.6 用 Linux x86-64 验证，仅有 Windows 版的 9.0.5 用 Windows x64 验证；未改动的按钮实现也曾在 Windows 的 Zotero 10.0.5 上随 v1.0.1 验证。检查涵盖安装、原生外观切换、图标、设置保存和卸载清理。未逐一测试 Windows 的其他 Zotero 9 版本或 macOS。
+**支持安装到 Zotero 9.0 至 11.0.x。** 旧版 1.0.2 会被 Zotero 11 禁用，请安装 1.0.3 或更新版本。1.0.3 的按钮代码和 SVG 图标与 1.0.2 逐字节相同。
 
-测试使用独立空配置和临时数据目录，不连接日常 Zotero 配置。Zotero 9 验证见 [`tests/verification-zotero9.json`](tests/verification-zotero9.json)，原 Windows 记录见 [`tests/verification.json`](tests/verification.json)。
+最终 1.0.3 XPI 在 Linux x86-64 上的真实 Zotero **9.0、9.0.6、10.0.8、11.0** 各通过 29 项测试，均使用独立测试档案。11.0 下中英文各通过 14 项附加检查，包含实际 PDF 标签、双窗口、设置联动、禁用和恢复；全新进程重启后保留所选外观。10.0.8 和 11.0 均通过从 1.0.2 原位升级的验证。此版未在 Windows、macOS 或未来 11.0.x 补丁版本另测。
+
+[1.0.3 实测记录及 SHA-256](tests/verification-1.0.3.json) · [早期 9.x 矩阵](tests/verification-zotero9.json) · [早期 Windows 10.0.5 测试](tests/verification.json)
 
 ### 开发
 

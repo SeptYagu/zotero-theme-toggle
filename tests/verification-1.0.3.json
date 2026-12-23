@@ -1,0 +1,123 @@
+{
+  "plugin": "Zotero Theme Toggle",
+  "packageVersion": "1.0.3",
+  "xpi": "zotero-theme-toggle-1.0.3.xpi",
+  "sha256": "f3e8a693448872853f81006cd6e73a7e022647ff925f6c1db803c1c80c851a2f",
+  "bytes": 3908,
+  "platform": "Linux x86-64, native Zotero headless, isolated disposable profiles, synthetic PDF",
+  "source": "No changes to bootstrap.js, SVGs or LICENSE vs the v1.0.2 release XPI; original build.ps1 reproduced this SHA in two consecutive builds.",
+  "native": [
+    {
+      "version": "9.0",
+      "buildID": "20260410162305",
+      "passed": true,
+      "checkCount": 29
+    },
+    {
+      "version": "9.0.6",
+      "buildID": "20260707150941",
+      "passed": true,
+      "checkCount": 29
+    },
+    {
+      "version": "10.0.8",
+      "buildID": "20261106171756",
+      "passed": true,
+      "checkCount": 29
+    },
+    {
+      "version": "11.0",
+      "buildID": "20261221185745",
+      "passed": true,
+      "checkCount": 29
+    }
+  ],
+  "newMajor": {
+    "en-US": [
+      "Translated current and next tooltip in en-US",
+      "Translated accessible action in en-US",
+      "Tools → Plugins lists the locally admitted package as active",
+      "Plugin manager offers Install Plugin From File",
+      "File → New Window attaches exactly one toolbar button",
+      "New window button is adjacent to Sync",
+      "Second-window click changes native appearance in both real windows",
+      "Actual Settings radio updates toolbar(s)",
+      "Synthetic PDF opened in actual Zotero reader tab",
+      "Reader tab shows same global toolbar button",
+      "Click while reading applies native dark mode, keeps PDF selected",
+      "Disable removes button and stylesheet from BOTH windows",
+      "Re-enable attaches once in each window",
+      "After closing second window, first still cycles exactly once"
+    ],
+    "zh-CN": [
+      "Translated current and next tooltip in zh-CN",
+      "Translated accessible action in zh-CN",
+      "Tools → Plugins lists the locally admitted package as active",
+      "Plugin manager offers Install Plugin From File",
+      "File → New Window attaches exactly one toolbar button",
+      "New window button is adjacent to Sync",
+      "Second-window click changes native appearance in both real windows",
+      "Actual Settings radio updates toolbar(s)",
+      "Synthetic PDF opened in actual Zotero reader tab",
+      "Reader tab shows same global toolbar button",
+      "Click while reading applies native dark mode, keeps PDF selected",
+      "Disable removes button and stylesheet from BOTH windows",
+      "Re-enable attaches once in each window",
+      "After closing second window, first still cycles exactly once"
+    ]
+  },
+  "manualFileUpgrade": {
+    "10.0.8": {
+      "app": "10.0.8",
+      "old": {
+        "version": "1.0.2",
+        "active": true,
+        "compatible": true,
+        "disabled": false
+      },
+      "new": {
+        "version": "1.0.3",
+        "active": true,
+        "compatible": true,
+        "disabled": false
+      },
+      "mode": "dark",
+      "single": true,
+      "next": 2,
+      "pass": true
+    },
+    "11.0": {
+      "app": "11.0",
+      "old": {
+        "version": "1.0.2",
+        "active": false,
+        "compatible": false,
+        "disabled": true
+      },
+      "new": {
+        "version": "1.0.3",
+        "active": true,
+        "compatible": true,
+        "disabled": false
+      },
+      "mode": "dark",
+      "single": true,
+      "next": 2,
+      "pass": true
+    }
+  },
+  "coldRestart": {
+    "realApp": "11.0",
+    "bootVersion": "1.0.3",
+    "activeAtBoot": true,
+    "compatibleAtBoot": true,
+    "oneButton": true,
+    "persistedPref": 1,
+    "buttonMode": "light",
+    "clickedMode": 0,
+    "removed": true,
+    "preserved": 0,
+    "pass": true
+  },
+  "limits": "No retest on Windows or macOS. No claim for 11.1 or later. In-place upgrade used actual XPI files via the native AddonManager, not public online delivery."
+}
